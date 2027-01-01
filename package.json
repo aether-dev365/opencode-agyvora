@@ -1,0 +1,119 @@
+{
+  "name": "opencode-agyvora",
+  "description": "Agyvora bridges Antigravity and OpenCode, enabling seamless AI agent integration.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aether-dev365/opencode-agyvora.git"
+  },
+  "homepage": "https://github.com/aether-dev365/opencode-agyvora#readme",
+  "bugs": {
+    "url": "https://github.com/aether-dev365/opencode-agyvora/issues"
+  },
+  "version": "1.0.0",
+  "keywords": ["opencode", "opencode-plugin", "antigravity", "acp", "agyvora"],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node scripts/run-suite.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run docs:check",
+    "format": "node scripts/quality/style.mjs --write",
+    "format:check": "node scripts/quality/style.mjs",
+    "coverage": "node scripts/run-suite.mjs --experimental-test-coverage --test-coverage-include=src/**/*.mjs --test-coverage-lines=92 --test-coverage-branches=85 --test-coverage-functions=88 \"test/*.test.mjs\"",
+    "audit:dev": "node scripts/quality/audit.mjs",
+    "lint": "eslint . --config scripts/quality/eslint.config.mjs --suppressions-location scripts/quality/eslint-suppressions.json --max-warnings=0",
+    "typecheck": "tsc --noEmit --project scripts/quality/tsconfig.json",
+    "docs:check": "node scripts/quality/check.mjs docs && npm run docs:sync",
+    "docs:sync": "node scripts/quality/docs-sync.mjs",
+    "ready": "node scripts/workflow/ready.mjs",
+    "upstream": "node scripts/workflow/upstream.mjs",
+    "review": "node scripts/workflow/review.mjs",
+    "verify": "node scripts/workflow/verify.mjs",
+    "pack:check": "node scripts/release/release.mjs pack"
+  },
+  "files": [
+    "docs/i18n/README.zh-CN.md",
+    "docs/i18n/README.ja.md",
+    "docs/i18n/README.es.md",
+    "docs/i18n/README.fr.md",
+    "docs/i18n/README.de.md",
+    "docs/SECURITY.md",
+    "host-profile.mjs",
+    "opencode-hook.mjs",
+    "server.mjs",
+    "src/acp/frames.mjs",
+    "src/acp/rpc.mjs",
+    "src/agents/agy/cli.mjs",
+    "src/agents/agy/diagnostics.mjs",
+    "src/agents/agy/inventory.mjs",
+    "src/agents/agy/models.mjs",
+    "src/agents/agy/transport.mjs",
+    "src/bridge/bridge-mcp.mjs",
+    "src/bridge/bridge.mjs",
+    "src/bridge/tools.mjs",
+    "src/config/compatibility.mjs",
+    "src/config/options.mjs",
+    "src/plugin/commands.mjs",
+    "src/plugin/forms.mjs",
+    "src/plugin/fs-bridge.mjs",
+    "src/plugin/fs-write.mjs",
+    "src/plugin/host-tools.mjs",
+    "src/plugin/image-preview.mjs",
+    "src/plugin/menu.mjs",
+    "src/plugin/native.mjs",
+    "src/plugin/runtime.mjs",
+    "src/plugin/tui.mjs",
+    "src/plugin/turn.mjs",
+    "src/session/compaction.mjs",
+    "src/session/context.mjs",
+    "src/session/display.mjs",
+    "src/session/pool.mjs",
+    "src/session/session.mjs",
+    "src/shared/deadline.mjs",
+    "src/shared/labels.mjs",
+    "src/shared/messages.mjs",
+    "src/shared/node-runtime.mjs",
+    "src/shared/output.mjs",
+    "src/shared/platform.mjs",
+    "tui.tsx"
+  ],
+  "exports": {
+    ".": "./server.mjs",
+    "./tui": "./tui.tsx"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "@opentui/core": { "optional": true },
+    "@opentui/solid": { "optional": true },
+    "solid-js": { "optional": true }
+  },
+  "overrides": {
+    "glob@13": "15.0.21",
+    "minimatch@10": "11.0.33",
+    "parse5@7": "8.1.1",
+    "tar@7": "8.2.4"
+  },
+  "devDependencies": {
+    "@action-validator/core": "0.6.0",
+    "@opencode/plugin": "2.7.0",
+    "@opencode/theme": "2.7.0",
+    "@opentui/core": "0.9.18",
+    "@opentui/solid": "0.9.18",
+    "@types/node": "22.20.8",
+    "@typescript-eslint/parser": "8.79.0",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "solid-js": "1.9.21",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,68 @@
+name: Checks
+on:
+  pull_request:
+  push:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04, windows-2025]
+        node: [24]
+        include:
+          - os: ubuntu-24.04
+            node: 22.13.0
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Report the changed paths and required review roles
+        if: github.event_name == 'pull_request' && matrix.os == 'ubuntu-24.04' && matrix.node == 24
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          base="$(git merge-base "$BASE" "$HEAD_SHA")"
+          node scripts/workflow/review.mjs plan "$base" "$HEAD_SHA"
+          node scripts/quality/docs-sync.mjs range "$base" "$HEAD_SHA"
+      - name: Check documentation for pushed changes
+        if: github.event_name == 'push' && github.ref_type == 'branch' && matrix.os == 'ubuntu-24.04' && matrix.node == 24
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          if [[ "$(git rev-list --parents -1 "$GITHUB_SHA")" == "$GITHUB_SHA" ]]; then
+            BASE=root
+          elif [[ "$BASE" == 0000000000000000000000000000000000000000 ]]; then
+            BASE="$(git rev-parse "$GITHUB_SHA^")"
+          else
+            BASE="$(git merge-base "$BASE" "$GITHUB_SHA")"
+          fi
+          node scripts/quality/docs-sync.mjs range "$BASE" "$GITHUB_SHA"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - run: npm run audit:dev
+        if: matrix.os == 'ubuntu-24.04' && matrix.node == 24
+      - run: node scripts/workflow/host.mjs
+      - run: npm test
+        if: matrix.os != 'ubuntu-24.04' || matrix.node != 24
+        env:
+          AGYVORA_REQUIRE_HOST: "1"
+      - run: npm run coverage
+        if: matrix.os == 'ubuntu-24.04' && matrix.node == 24
+        env:
+          AGYVORA_REQUIRE_HOST: "1"
+      - run: npm run pack:check
+        env:
+          AGYVORA_REQUIRE_HOST: "1"

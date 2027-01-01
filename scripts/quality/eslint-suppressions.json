@@ -1,0 +1,123 @@
+{
+  "host-profile.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/quality/results.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/workflow/review.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "scripts/workflow/verify.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/acp/rpc.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/agents/agy/inventory.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/bridge/bridge.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/config/compatibility.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/plugin/commands.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/plugin/forms.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/plugin/fs-bridge.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/plugin/fs-write.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/plugin/host-tools.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/plugin/image-preview.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/plugin/native.mjs": {
+    "complexity": {
+      "count": 6
+    },
+    "max-depth": {
+      "count": 1
+    }
+  },
+  "src/plugin/runtime.mjs": {
+    "complexity": {
+      "count": 6
+    },
+    "max-depth": {
+      "count": 1
+    }
+  },
+  "src/plugin/tui.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/plugin/turn.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/session/compaction.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/session/context.mjs": {
+    "complexity": {
+      "count": 7
+    }
+  },
+  "src/session/display.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/session/session.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/shared/output.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  }
+}
